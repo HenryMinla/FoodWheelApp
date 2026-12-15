@@ -29,12 +29,15 @@ python -m http.server 8000
 ```
 開啟 http://localhost:8000 。
 
-## GitHub Pages
-在 GitHub repository 的 Settings → Pages：
-1. Build and deployment 選擇 Deploy from a branch。
-2. Branch 選擇 `main`。
-3. 若 Pages 支援此 repository 的資料夾路徑，將部署來源設為 `/boredom-counter`；否則可在 repository 根目錄增加入口頁或改用獨立 repository。
-4. 儲存並使用 GitHub Pages 提供的 URL。
+## 專案位置
+目前程式位於既有 repository 的 `boredom-counter/` 子資料夾，沒有更動 repository 根目錄的既有應用程式檔案。
+
+## GitHub Pages 部署
+目前尚未設定 GitHub Pages。要發布此子資料夾，有兩種做法：
+1. 建立 GitHub Actions workflow，將 `boredom-counter/` 內容作為 Pages artifact 部署。
+2. 將此專案移至獨立 repository 根目錄，再從 `main` 的 `/(root)` 發布。
+
+發布後使用 GitHub Pages 提供的 URL。
 
 ## 測試流程
 1. 初始畫面為 0 與初始提示。
