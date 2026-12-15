@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <title> </title>
+  <title>無聊指數計數器</title>
   <style>
     :root {
       color-scheme: dark;
@@ -41,31 +41,55 @@
       const countButton = document.querySelector("#countButton");
       let count = 0;
       let resetTimer = null;
+
+      // 首次完成 100 次後永久啟用主管提示（僅限目前頁面工作階段）。
+      let hasReached100 = false;
+
       const messages = new Map([
         [0, "按按看按鈕，反正你也沒事做"],
-        [10, "主管你看他！他在摸魚！"],
         [20, "你挺無聊的"],
         [50, "你不會想把這個計數器按爆吧"],
         [80, "沒人告訴你按到100時有驚喜?"],
         [100, "你真的很不想上班"]
       ]);
+
+      const supervisorMessage = "主管你看他！他在摸魚！";
+
       function render() {
         countOutput.textContent = String(count);
-        if (messages.has(count)) messageOutput.textContent = messages.get(count);
+
+        // 主管提示優先權最高：啟用後不再依計數值切換其他文案。
+        if (hasReached100) {
+          messageOutput.textContent = supervisorMessage;
+          return;
+        }
+
+        if (messages.has(count)) {
+          messageOutput.textContent = messages.get(count);
+        }
       }
+
       function handleClick() {
         if (resetTimer !== null || count >= 100) return;
+
         count += 1;
+
+        // 第一次到達 100 時啟用 flag；之後自動歸零也不會關閉。
+        if (count === 100) {
+          hasReached100 = true;
+        }
+
         render();
+
         if (count === 100) {
           resetTimer = window.setTimeout(() => {
             count = 0;
-            countOutput.textContent = "0";
-            messageOutput.textContent = "現在你可以再按一次了";
             resetTimer = null;
+            render();
           }, 2000);
         }
       }
+
       countButton.addEventListener("click", handleClick);
       render();
     })();
