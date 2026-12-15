@@ -58,7 +58,7 @@
       function render() {
         countOutput.textContent = String(count);
 
-        // 主管提示優先權最高：啟用後不再依計數值切換其他文案。
+        // flag 啟用後擁有最高優先權，任何計數值都固定顯示主管提示。
         if (hasReached100) {
           messageOutput.textContent = supervisorMessage;
           return;
@@ -74,7 +74,7 @@
 
         count += 1;
 
-        // 第一次到達 100 時啟用 flag；之後自動歸零也不會關閉。
+        // 第一次到達 100 時立即啟用 flag，且不再關閉。
         if (count === 100) {
           hasReached100 = true;
         }
