@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title> </title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: #101827;
+      color: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body { min-height:100vh; margin:0; display:grid; place-items:center; padding:24px; background:radial-gradient(circle at 50% 15%, rgba(59,130,246,.22), transparent 34rem), #101827; }
+    main { width:min(100%,480px); padding:42px 28px; text-align:center; border:1px solid rgba(148,163,184,.22); border-radius:28px; background:rgba(15,23,42,.82); box-shadow:0 24px 80px rgba(0,0,0,.35); }
+    .message { min-height:34px; margin:0 0 10px; color:#fbbf24; font-size:1.05rem; font-weight:700; }
+    .count { display:block; font-size:clamp(5rem,18vw,7.5rem); line-height:1; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.06em; }
+    button { width:144px; height:144px; margin-top:36px; border:0; border-radius:50%; cursor:pointer; color:#08111f; background:linear-gradient(145deg,#7dd3fc,#818cf8); box-shadow:0 12px 32px rgba(56,189,248,.25), inset 0 3px 7px rgba(255,255,255,.55); font:inherit; font-size:1.15rem; font-weight:800; transition:transform .12s ease,filter .12s ease; }
+    button:hover { filter:brightness(1.08); transform:translateY(-3px); }
+    button:active { transform:translateY(2px) scale(.97); }
+    button:focus-visible { outline:4px solid #f8fafc; outline-offset:6px; }
+    @media(max-width:420px) { main{padding:34px 18px;} button{width:128px;height:128px;} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-live="polite" aria-atomic="true">
+      <p class="message" id="message">按按看按鈕，反正你也沒事做</p>
+      <output class="count" id="count" aria-label="目前數字">0</output>
+    </section>
+    <button id="countButton" type="button" aria-label="增加計數">點我 +1</button>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+      const countOutput = document.querySelector("#count");
+      const messageOutput = document.querySelector("#message");
+      const countButton = document.querySelector("#countButton");
+      let count = 0;
+      let resetTimer = null;
+      const messages = new Map([
+        [0, "按按看按鈕，反正你也沒事做"],
+        [10, "主管你看他！他在摸魚！"],
+        [20, "你挺無聊的"],
+        [50, "你不會想把這個計數器按爆吧"],
+        [80, "沒人告訴你按到100時有驚喜?"],
+        [100, "你真的很不想上班"]
+      ]);
+      function render() {
+        countOutput.textContent = String(count);
+        if (messages.has(count)) messageOutput.textContent = messages.get(count);
+      }
+      function handleClick() {
+        if (resetTimer !== null || count >= 100) return;
+        count += 1;
+        render();
+        if (count === 100) {
+          resetTimer = window.setTimeout(() => {
+            count = 0;
+            countOutput.textContent = "0";
+            messageOutput.textContent = "現在你可以再按一次了";
+            resetTimer = null;
+          }, 2000);
+        }
+      }
+      countButton.addEventListener("click", handleClick);
+      render();
+    })();
+  </script>
+</body>
+</html>
