@@ -33,11 +33,14 @@ python -m http.server 8000
 目前程式位於既有 repository 的 `boredom-counter/` 子資料夾，沒有更動 repository 根目錄的既有應用程式檔案。
 
 ## GitHub Pages 部署
-目前尚未設定 GitHub Pages。要發布此子資料夾，有兩種做法：
-1. 建立 GitHub Actions workflow，將 `boredom-counter/` 內容作為 Pages artifact 部署。
-2. 將此專案移至獨立 repository 根目錄，再從 `main` 的 `/(root)` 發布。
+本專案使用 GitHub Actions 將 `boredom-counter/` 內的檔案直接打包為 Pages artifact 根目錄，因此部署後的入口網址是：
 
-發布後使用 GitHub Pages 提供的 URL。
+**https://henryminla.github.io/FoodWheelApp/**
+
+注意：網址後面**不要再加上** `/boredom-counter/`。該資料夾只存在於 GitHub 原始碼結構中；部署時其內容已被提升為網站根目錄。
+
+Workflow：`.github/workflows/deploy-pages.yml`
+部署執行紀錄：https://github.com/HenryMinla/FoodWheelApp/actions
 
 ## 測試流程
 1. 初始畫面為 0 與初始提示。
