@@ -18,7 +18,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test:
+    name: Test counter logic
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run logic tests
+        run: node boredom-counter/tests/logic.test.cjs
+
   deploy:
+    needs: test
     environment:
       name: github-pages
     runs-on: ubuntu-latest
