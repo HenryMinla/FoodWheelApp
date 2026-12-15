@@ -1,0 +1,35 @@
+name: Deploy Click Counter
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "boredom-counter/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: boredom-counter
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
