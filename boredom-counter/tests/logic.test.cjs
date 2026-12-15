@@ -1,7 +1,7 @@
 const fs = require("fs");
 const vm = require("vm");
 const html = fs.readFileSync("index.html", "utf8");
-const script = html.match(/<script>([\\s\\S]*?)<\\/script>/)[1];
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 function createHarness() {
   const elements = {
@@ -36,7 +36,7 @@ check("50 threshold before unlock", h.elements["#message"].textContent === "你�
 h.click(30);
 check("80 threshold before unlock", h.elements["#message"].textContent === "沒人告訴你按到100時有驚喜?");
 h.click(20);
-check("first 100 shows completion text", h.elements["#count"].textContent === "100" && h.elements["#message"].textContent === "你真的很不想上班");
+check("first 100 activates flag and shows supervisor message", h.elements["#count"].textContent === "100" && h.elements["#message"].textContent === supervisor);
 h.click(1);
 check("locked while waiting at 100", h.elements["#count"].textContent === "100");
 h.advance2s();
@@ -46,11 +46,11 @@ check("after unlock at 1 keeps supervisor message", h.elements["#count"].textCon
 h.click(9);
 check("after unlock at 10 keeps supervisor message", h.elements["#count"].textContent === "10" && h.elements["#message"].textContent === supervisor);
 h.click(10);
-check("after unlock at 20 keeps supervisor message", h.elements["#message"].textContent === supervisor);
+check("after unlock at 20 keeps supervisor message", h.elements["#count"].textContent === "20" && h.elements["#message"].textContent === supervisor);
 h.click(30);
-check("after unlock at 50 keeps supervisor message", h.elements["#message"].textContent === supervisor);
+check("after unlock at 50 keeps supervisor message", h.elements["#count"].textContent === "50" && h.elements["#message"].textContent === supervisor);
 h.click(30);
-check("after unlock at 80 keeps supervisor message", h.elements["#message"].textContent === supervisor);
+check("after unlock at 80 keeps supervisor message", h.elements["#count"].textContent === "80" && h.elements["#message"].textContent === supervisor);
 h.click(20);
 check("second 100 keeps supervisor message", h.elements["#count"].textContent === "100" && h.elements["#message"].textContent === supervisor);
 h.advance2s();
