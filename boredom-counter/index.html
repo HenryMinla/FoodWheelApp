@@ -28,7 +28,7 @@
 <body>
   <main>
     <section aria-live="polite" aria-atomic="true">
-      <p class="message" id="message">按按看按鈕，反正你也沒事做</p>
+      <p class="message" id="message">按按看按鈕，堅持是你最大的原動力</p>
       <output class="count" id="count" aria-label="目前數字">0</output>
     </section>
     <button id="countButton" type="button" aria-label="增加計數">點我 +1</button>
@@ -46,14 +46,14 @@
       let hasReached100 = false;
 
       const messages = new Map([
-        [0, "按按看按鈕，反正你也沒事做"],
-        [20, "你挺無聊的"],
-        [50, "你不會想把這個計數器按爆吧"],
-        [80, "沒人告訴你按到100時有驚喜?"],
-        [100, "你真的很不想上班"]
+        [0, "按按看按鈕，堅持是你最大的原動力"],
+        [20, "好的開始是成功的一半"],
+        [50, "你永不放棄的行為令人敬佩"],
+        [80, "成功路上的里程碑"],
+        [100, "看阿，螢幕前的這位英雄，成功點了100下螢幕"]
       ]);
 
-      const supervisorMessage = "主管你看他！他在摸魚！";
+      const supervisorMessage = "看阿，螢幕前的這位英雄，成功點了100下螢幕";
 
       function render() {
         countOutput.textContent = String(count);
