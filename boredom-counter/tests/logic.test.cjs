@@ -37,8 +37,11 @@ function createHarness() {
 }
 
 const INITIAL = "按按看按鈕，堅持是你最大的原動力";
+const MESSAGE_20 = "好的開始是成功的一半";
+const MESSAGE_50 = "你永不放棄的行為令人敬佩";
+const MESSAGE_80 = "成功路上的里程碑";
 const SUPERVISOR = "看阿，螢幕前的這位英雄，成功點了100下螢幕";
-const ETERNAL = "當然，英雄也可以選擇回味這段旅程";
+const REPLAY = "當然，英雄也可以選擇重新回味這段旅程。";
 const results = [];
 
 function check(name, condition) {
@@ -49,38 +52,49 @@ const app = createHarness();
 check("initial state", app.elements["#count"].textContent === "0" && app.elements["#message"].textContent === INITIAL);
 
 app.click(10);
-check("first 10 does not activate supervisor message", app.elements["#count"].textContent === "10" && app.elements["#message"].textContent === INITIAL);
+check("first 10 keeps initial message", app.elements["#count"].textContent === "10" && app.elements["#message"].textContent === INITIAL);
+
 app.click(10);
-check("20 threshold before unlock", app.elements["#message"].textContent === "好的開始是成功的一半");
+check("20 threshold message", app.elements["#count"].textContent === "20" && app.elements["#message"].textContent === MESSAGE_20);
+
 app.click(30);
-check("50 threshold before unlock", app.elements["#message"].textContent === "你永不放棄的行為令人敬佩");
+check("50 threshold message", app.elements["#count"].textContent === "50" && app.elements["#message"].textContent === MESSAGE_50);
+
 app.click(30);
-check("80 threshold before unlock", app.elements["#message"].textContent === "成功路上的里程碑");
+check("80 threshold message", app.elements["#count"].textContent === "80" && app.elements["#message"].textContent === MESSAGE_80);
 
 app.click(20);
-check("first 100 activates flag and immediately shows supervisor message", app.elements["#count"].textContent === "100" && app.elements["#message"].textContent === SUPERVISOR);
+check("100th click shows completion message during countdown", app.elements["#count"].textContent === "100" && app.elements["#message"].textContent === SUPERVISOR);
+
 app.click(1);
-check("extra click blocked during 100 reset delay", app.elements["#count"].textContent === "100" && app.elements["#message"].textContent === SUPERVISOR);
+check("extra click is blocked during the two-second countdown", app.elements["#count"].textContent === "100" && app.elements["#message"].textContent === SUPERVISOR);
 
 app.advance2s();
-check("reset to zero preserves supervisor message", app.elements["#count"].textContent === "0" && app.elements["#message"].textContent === SUPERVISOR);
+check("after two seconds count resets and replay message appears", app.elements["#count"].textContent === "0" && app.elements["#message"].textContent === REPLAY);
+
 app.click(1);
-check("after unlock at 1 shows supervisor message", app.elements["#count"].textContent === "1" && app.elements["#message"].textContent === SUPERVISOR);
+check("clicking replay starts a fresh journey", app.elements["#count"].textContent === "1" && app.elements["#message"].textContent === INITIAL);
+
 app.click(9);
-check("after unlock at 10 shows supervisor message", app.elements["#count"].textContent === "10" && app.elements["#message"].textContent === SUPERVISOR);
+check("fresh journey reaches 10 without activating completion message", app.elements["#count"].textContent === "10" && app.elements["#message"].textContent === INITIAL);
+
 app.click(10);
-check("after unlock at 20 shows supervisor message", app.elements["#count"].textContent === "20" && app.elements["#message"].textContent === SUPERVISOR);
+check("fresh journey 20 threshold", app.elements["#count"].textContent === "20" && app.elements["#message"].textContent === MESSAGE_20);
+
 app.click(30);
-check("after unlock at 50 shows supervisor message", app.elements["#count"].textContent === "50" && app.elements["#message"].textContent === SUPERVISOR);
+check("fresh journey 50 threshold", app.elements["#count"].textContent === "50" && app.elements["#message"].textContent === MESSAGE_50);
+
 app.click(30);
-check("after unlock at 80 shows supervisor message", app.elements["#count"].textContent === "80" && app.elements["#message"].textContent === SUPERVISOR);
+check("fresh journey 80 threshold", app.elements["#count"].textContent === "80" && app.elements["#message"].textContent === MESSAGE_80);
+
 app.click(20);
-check("second 100 retains supervisor message", app.elements["#count"].textContent === "100" && app.elements["#message"].textContent === SUPERVISOR);
+check("second completion again shows completion message", app.elements["#count"].textContent === "100" && app.elements["#message"].textContent === SUPERVISOR);
+
 app.advance2s();
-check("second reset retains supervisor message", app.elements["#count"].textContent === "0" && app.elements["#message"].textContent === ETERNAL);
+check("second completion also ends with replay message", app.elements["#count"].textContent === "0" && app.elements["#message"].textContent === REPLAY);
 
 const refreshed = createHarness();
-check("new page load resets count and flag", refreshed.elements["#count"].textContent === "0" && refreshed.elements["#message"].textContent === INITIAL);
+check("page refresh returns to initial state", refreshed.elements["#count"].textContent === "0" && refreshed.elements["#message"].textContent === INITIAL);
 
 console.log(JSON.stringify(results, null, 2));
 const failed = results.filter(result => !result.pass);

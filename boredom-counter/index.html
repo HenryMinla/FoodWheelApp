@@ -42,23 +42,30 @@
       let count = 0;
       let resetTimer = null;
 
-      // 首次完成 100 次後永久啟用主管提示（僅限目前頁面工作階段）。
+      // 第一次達到 100 時顯示完成提示；倒數結束後顯示重新回味提示。
       let hasReached100 = false;
+      let showReplayMessage = false;
 
       const messages = new Map([
         [0, "按按看按鈕，堅持是你最大的原動力"],
         [20, "好的開始是成功的一半"],
         [50, "你永不放棄的行為令人敬佩"],
-        [80, "成功路上的里程碑"],
-        [100, "看阿，螢幕前的這位英雄，成功點了100下螢幕"]
+        [80, "成功路上的里程碑"]
       ]);
 
-      const supervisorMessage = "當然，英雄也可以選擇重新回味這段旅程";
+      const supervisorMessage = "看阿，螢幕前的這位英雄，成功點了100下螢幕";
+      const replayMessage = "當然，英雄也可以選擇重新回味這段旅程。";
 
       function render() {
         countOutput.textContent = String(count);
 
-        // flag 啟用後擁有最高優先權，任何計數值都固定顯示主管提示。
+        // 倒數結束後，重新回味提示優先顯示，直到使用者開始下一輪。
+        if (showReplayMessage) {
+          messageOutput.textContent = replayMessage;
+          return;
+        }
+
+        // 第 100 次點擊後的兩秒倒數期間，顯示完成提示。
         if (hasReached100) {
           messageOutput.textContent = supervisorMessage;
           return;
@@ -71,6 +78,13 @@
 
       function handleClick() {
         if (resetTimer !== null || count >= 100) return;
+
+        // 使用者在完成提示畫面再次點擊時，開始一輪新的計數旅程。
+        if (showReplayMessage) {
+          showReplayMessage = false;
+          hasReached100 = false;
+          messageOutput.textContent = messages.get(0);
+        }
 
         count += 1;
 
@@ -85,6 +99,8 @@
           resetTimer = window.setTimeout(() => {
             count = 0;
             resetTimer = null;
+            hasReached100 = false;
+            showReplayMessage = true;
             render();
           }, 2000);
         }
