@@ -36,8 +36,8 @@ function createHarness() {
   };
 }
 
-const INITIAL = "按按看按鈕，反正你也沒事做";
-const SUPERVISOR = "主管你看他！他在摸魚！";
+const INITIAL = "按按看按鈕，堅持是你最大的原動力";
+const SUPERVISOR = "看阿，螢幕前的這位英雄，成功點了100下螢幕";
 const results = [];
 
 function check(name, condition) {
@@ -50,11 +50,11 @@ check("initial state", app.elements["#count"].textContent === "0" && app.element
 app.click(10);
 check("first 10 does not activate supervisor message", app.elements["#count"].textContent === "10" && app.elements["#message"].textContent === INITIAL);
 app.click(10);
-check("20 threshold before unlock", app.elements["#message"].textContent === "你挺無聊的");
+check("20 threshold before unlock", app.elements["#message"].textContent === "好的開始是成功的一半");
 app.click(30);
-check("50 threshold before unlock", app.elements["#message"].textContent === "你不會想把這個計數器按爆吧");
+check("50 threshold before unlock", app.elements["#message"].textContent === "你永不放棄的行為令人敬佩");
 app.click(30);
-check("80 threshold before unlock", app.elements["#message"].textContent === "沒人告訴你按到100時有驚喜?");
+check("80 threshold before unlock", app.elements["#message"].textContent === "成功路上的里程碑");
 
 app.click(20);
 check("first 100 activates flag and immediately shows supervisor message", app.elements["#count"].textContent === "100" && app.elements["#message"].textContent === SUPERVISOR);
