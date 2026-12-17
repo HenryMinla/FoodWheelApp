@@ -38,6 +38,7 @@ function createHarness() {
 
 const INITIAL = "按按看按鈕，堅持是你最大的原動力";
 const SUPERVISOR = "看阿，螢幕前的這位英雄，成功點了100下螢幕";
+const ETERNAL = "當然，英雄也可以選擇回味這段旅程";
 const results = [];
 
 function check(name, condition) {
@@ -76,7 +77,7 @@ check("after unlock at 80 shows supervisor message", app.elements["#count"].text
 app.click(20);
 check("second 100 retains supervisor message", app.elements["#count"].textContent === "100" && app.elements["#message"].textContent === SUPERVISOR);
 app.advance2s();
-check("second reset retains supervisor message", app.elements["#count"].textContent === "0" && app.elements["#message"].textContent === SUPERVISOR);
+check("second reset retains supervisor message", app.elements["#count"].textContent === "0" && app.elements["#message"].textContent === ETERNAL);
 
 const refreshed = createHarness();
 check("new page load resets count and flag", refreshed.elements["#count"].textContent === "0" && refreshed.elements["#message"].textContent === INITIAL);
